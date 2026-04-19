@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCI | SECURE TERMINAL</title>
+    <style>
+        :root {
+            --bg-main: #0a0c10;
+            --bg-panel: #12151c;
+            --border: #2a3241;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --danger: #f85149;
+            --level7: #d2a8ff;
+            --level6: #ff7b72;
+            --level5: #ffa657;
+            --level4: #e3b341;
+            --level3: #3fb950;
+            --level2: #58a6ff;
+            --level1: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        header h1 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        button {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: var(--accent);
+            color: var(--bg-main);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .data-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .data-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-left: 4px solid var(--border);
+            position: relative;
+        }
+
+        .data-card h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .data-card .meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .data-card .desc {
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            width: auto;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Clearance Colors */
+        .L7 {
+            border-left-color: var(--level7);
+        }
+
+        .L6 {
+            border-left-color: var(--level6);
+        }
+
+        .L5 {
+            border-left-color: var(--level5);
+        }
+
+        .L4 {
+            border-left-color: var(--level4);
+        }
+
+        .L3 {
+            border-left-color: var(--level3);
+        }
+
+        .L2 {
+            border-left-color: var(--level2);
+        }
+
+        .L1 {
+            border-left-color: var(--level1);
+        }
+
+        .tag-L7 {
+            color: var(--level7);
+        }
+
+        .tag-L6 {
+            color: var(--level6);
+        }
+
+        .tag-L5 {
+            color: var(--level5);
+        }
+
+        .tag-L4 {
+            color: var(--level4);
+        }
+
+        .tag-L3 {
+            color: var(--level3);
+        }
+
+        .tag-L2 {
+            color: var(--level2);
+        }
+
+        .tag-L1 {
+            color: var(--level1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Global Containment Initiative</h1>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">ASSET LOG // SECURE CONNECTION</div>
+    </header>
+
+    <div class="container">
+        <div class="panel">
+            <h2 class="panel-title">Add New Entry</h2>
+            <form id="gciForm">
+                <div class="form-group">
+                    <label>Designation / Title</label>
+                    <input type="text" id="entryTitle" required placeholder="e.g., Site-12 Director">
+                </div>
+                <div class="form-group">
+                    <label>Clearance Level</label>
+                    <select id="entryLevel" required>
+                        <option value="L7">Level 7 (Overseer)</option>
+                        <option value="L6">Level 6 (Executive)</option>
+                        <option value="L5">Level 5 (High)</option>
+                        <option value="L4" selected>Level 4 (Mid)</option>
+                        <option value="L3">Level 3 (Standard)</option>
+                        <option value="L2">Level 2 (Limited)</option>
+                        <option value="L1">Level 1 (Basic)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Directorate / Division</label>
+                    <select id="entryDirectorate" required>
+                        <option value="Executive Command">Executive Command</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Research & Development">Research & Development</option>
+                        <option value="Containment & Site Mgmt">Containment & Site Mgmt</option>
+                        <option value="Intelligence">Intelligence</option>
+                        <option value="Administration">Administration</option>
+                        <option value="Logistics & Support">Logistics & Support</option>
+                        <option value="Internal Oversight">Internal Oversight</option>
+                        <option value="Special Division">Special Division</option>
+                        <option value="O, Inc.">O, Inc.</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Operational Description</label>
+                    <textarea id="entryDesc" rows="4" required
+                        placeholder="Enter role responsibilities or asset details..."></textarea>
+                </div>
+                <button type="submit">Submit to Database</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2 class="panel-title">Database Search & Retrieve</h2>
+
+            <div class="filters">
+                <select id="filterLevel">
+                    <option value="ALL">ALL CLEARANCES</option>
+                    <option value="L7">Level 7 (Overseer)</option>
+                    <option value="L6">Level 6 (Executive)</option>
+                    <option value="L5">Level 5 (High)</option>
+                    <option value="L4">Level 4 (Mid)</option>
+                    <option value="L3">Level 3 (Standard)</option>
+                    <option value="L2">Level 2 (Limited)</option>
+                    <option value="L1">Level 1 (Basic)</option>
+                </select>
+                <select id="filterDirectorate">
+                    <option value="ALL">ALL DIRECTORATES</option>
+                    <option value="Executive Command">Executive Command</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Research & Development">Research & Development</option>
+                    <option value="Containment & Site Mgmt">Containment & Site Mgmt</option>
+                    <option value="Intelligence">Intelligence</option>
+                    <option value="Administration">Administration</option>
+                    <option value="Logistics & Support">Logistics & Support</option>
+                    <option value="Internal Oversight">Internal Oversight</option>
+                    <option value="Special Division">Special Division</option>
+                    <option value="O, Inc.">O, Inc.</option>
+                </select>
+            </div>
+
+            <div class="data-grid" id="dataContainer">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initial Seed Data
+        const seedData = [
+            { id: 1, title: "O13 Council Member", level: "L7", directorate: "Executive Command", desc: "Absolute authority over all GCI operations. Identity highly classified." },
+            { id: 2, title: "Director of Operations", level: "L5", directorate: "Operations", desc: "Plans large-scale containment missions, oversees security protocols, and ensures readiness of global response teams." },
+            { id: 3, title: "Field Intelligence Agent", level: "L3", directorate: "Intelligence", desc: "Undercover operative embedded in various global sectors to gather tips on unusual phenomena." }
+        ];
+
+        // State Management
+        let gciData = JSON.parse(localStorage.getItem('gciDatabase'));
+        if (!gciData) {
+            gciData = seedData;
+            saveData();
+        }
+
+        // DOM Elements
+        const form = document.getElementById('gciForm');
+        const container = document.getElementById('dataContainer');
+        const filterLevel = document.getElementById('filterLevel');
+        const filterDir = document.getElementById('filterDirectorate');
+
+        // Functions
+        function saveData() {
+            localStorage.setItem('gciDatabase', JSON.stringify(gciData));
+        }
+
+        function deleteEntry(id) {
+            gciData = gciData.filter(entry => entry.id !== id);
+            saveData();
+            renderData();
+        }
+
+        function renderData() {
+            container.innerHTML = '';
+            const fLevel = filterLevel.value;
+            const fDir = filterDir.value;
+
+            const filtered = gciData.filter(entry => {
+                const matchLevel = fLevel === 'ALL' || entry.level === fLevel;
+                const matchDir = fDir === 'ALL' || entry.directorate === fDir;
+                return matchLevel && matchDir;
+            });
+
+            // Sort by level (L7 down to L1)
+            filtered.sort((a, b) => b.level.localeCompare(a.level));
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">No records found matching current parameters.</div>';
+                return;
+            }
+
+            filtered.forEach(entry => {
+                const card = document.createElement('div');
+                card.className = `data-card ${entry.level}`;
+
+                card.innerHTML = `
+                    <button class="delete-btn" onclick="deleteEntry(${entry.id})">PURGE</button>
+                    <h3>${entry.title}</h3>
+                    <div class="meta">
+                        <span class="tag-${entry.level}">[${entry.level}]</span> // ${entry.directorate}
+                    </div>
+                    <div class="desc">${entry.desc}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Event Listeners
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const newEntry = {
+                id: Date.now(), // simple unique ID
+                title: document.getElementById('entryTitle').value,
+                level: document.getElementById('entryLevel').value,
+                directorate: document.getElementById('entryDirectorate').value,
+                desc: document.getElementById('entryDesc').value
+            };
+
+            gciData.push(newEntry);
+            saveData();
+            renderData();
+            form.reset();
+
+            // Flash effect for submission
+            const btn = form.querySelector('button');
+            btn.textContent = "RECORD SAVED";
+            setTimeout(() => btn.textContent = "Submit to Database", 2000);
+        });
+
+        filterLevel.addEventListener('change', renderData);
+        filterDir.addEventListener('change', renderData);
+
+        // Initial Render
+        renderData();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gci-main: #0a0c10;
+  --color-gci-panel: #12151c;
+  --color-gci-border: #2a3241;
+  --color-gci-textMain: #c9d1d9;
+  --color-gci-textMuted: #8b949e;
+  --color-gci-accent: #58a6ff;
+  --color-gci-danger: #f85149;
+  --color-gci-level7: #d2a8ff;
+  --color-gci-level6: #ff7b72;
+  --color-gci-level5: #ffa657;
+  --color-gci-level4: #e3b341;
+  --color-gci-level3: #3fb950;
+  --color-gci-level2: #58a6ff;
+  --color-gci-level1: #8b949e;
+  
+  /* Status Colors */
+  --color-gci-status-contained: #3fb950;
+  --color-gci-status-uncontained: #f85149;
+  --color-gci-status-neutralized: #8b949e;
+  --color-gci-status-monitored: #e3b341;
+  --color-gci-status-protected: #58a6ff;
+  --color-gci-status-sealed: #d2a8ff;
+
+  --font-mono: Courier, 'Fira Code', 'Roboto Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-gci-main text-gci-textMain font-mono min-h-screen antialiased;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(88, 166, 255, 0.02) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(210, 168, 255, 0.02) 0%, transparent 40%);
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.glow-bottom {
+  box-shadow: inset 0 -4px 10px -4px var(--color-gci-accent);
+}
+
+.ticker-scroll {
+  animation: ticker 20s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
