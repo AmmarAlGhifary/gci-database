@@ -8,11 +8,15 @@ import CatalogEntryForm from './components/CatalogEntryForm';
 import CatalogFilters from './components/CatalogFilters';
 import CatalogDataGrid from './components/CatalogDataGrid';
 import CatalogModal from './components/CatalogModal';
+import PersonnelModal from './components/PersonnelModal';
 import GlobalReport from './components/GlobalReport';
+import ConfirmDialog from './components/ConfirmDialog';
 import { GCIAsset, ClearanceLevel, Directorate, GCIAnomaly, ContainmentStatus, AnomalyCategory } from './types';
 import { GCIStorage, StorageKeys } from './data/storage';
 import { PERSONNEL_SEED } from './data/personnelSeed';
 import { ANOMALY_SEED } from './data/anomalySeed';
+
+type PendingPurge = { type: 'personnel'; id: string } | { type: 'anomaly'; id: string };
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'PERSONNEL' | 'AC_CATALOG' | 'GLOBAL_REPORT'>('PERSONNEL');
@@ -23,6 +27,7 @@ export default function App() {
   );
   const [filterLevel, setFilterLevel] = useState<ClearanceLevel | 'ALL'>('ALL');
   const [filterDirectorate, setFilterDirectorate] = useState<Directorate | 'ALL'>('ALL');
+  const [selectedAsset, setSelectedAsset] = useState<GCIAsset | null>(null);
 
   // Anomaly State
   const [anomalies, setAnomalies] = useState<GCIAnomaly[]>(() =>
@@ -33,19 +38,38 @@ export default function App() {
   const [acCategory, setAcCategory] = useState<AnomalyCategory | 'ALL'>('ALL');
   const [selectedAnomaly, setSelectedAnomaly] = useState<GCIAnomaly | null>(null);
 
+  // Confirm Dialog State
+  const [pendingPurge, setPendingPurge] = useState<PendingPurge | null>(null);
+
   useEffect(() => GCIStorage.save(StorageKeys.PERSONNEL, assets), [assets]);
   useEffect(() => GCIStorage.save(StorageKeys.ANOMALIES, anomalies), [anomalies]);
 
   // Personnel Handlers
   const handleAddAsset = (asset: GCIAsset) => setAssets(prev => [...prev, asset]);
-  const handlePurgeAsset = (id: string) => setAssets(prev => prev.filter(a => a.id !== id));
+  const handleSaveAsset = (updated: GCIAsset) => {
+    setAssets(prev => prev.map(a => a.id === updated.id ? updated : a));
+    setSelectedAsset(updated);
+  };
+  const requestPurgeAsset = (id: string) => setPendingPurge({ type: 'personnel', id });
+  const confirmPurge = () => {
+    if (!pendingPurge) return;
+    if (pendingPurge.type === 'personnel') {
+      setAssets(prev => prev.filter(a => a.id !== pendingPurge.id));
+      setSelectedAsset(null);
+    } else {
+      setAnomalies(prev => prev.filter(a => a.id !== pendingPurge.id));
+      setSelectedAnomaly(null);
+    }
+    setPendingPurge(null);
+  };
 
   // Anomaly Handlers
   const handleAddAnomaly = (anomaly: GCIAnomaly) => setAnomalies(prev => [...prev, anomaly]);
-  const handlePurgeAnomaly = (id: string) => {
-    setAnomalies(prev => prev.filter(a => a.id !== id));
-    setSelectedAnomaly(null);
+  const handleSaveAnomaly = (updated: GCIAnomaly) => {
+    setAnomalies(prev => prev.map(a => a.id === updated.id ? updated : a));
+    setSelectedAnomaly(updated);
   };
+  const requestPurgeAnomaly = (id: string) => setPendingPurge({ type: 'anomaly', id });
 
   // Personnel Filtering
   const filteredAssets = assets.filter(a => {
@@ -54,9 +78,7 @@ export default function App() {
     return levelMatch && dirMatch;
   });
   const sortedAssets = [...filteredAssets].sort((a, b) => {
-    if (a.level !== b.level) {
-      return b.level.localeCompare(a.level);
-    }
+    if (a.level !== b.level) return b.level.localeCompare(a.level);
     return b.timestamp - a.timestamp;
   });
 
@@ -90,7 +112,7 @@ export default function App() {
               directorate={filterDirectorate}
               setDirectorate={setFilterDirectorate}
             />
-            <DataGrid assets={sortedAssets} onPurge={handlePurgeAsset} />
+            <DataGrid assets={sortedAssets} onClickCard={setSelectedAsset} />
           </div>
         </div>
       )}
@@ -118,11 +140,42 @@ export default function App() {
         <GlobalReport anomalies={anomalies} onSelectAnomaly={setSelectedAnomaly} />
       )}
 
+      {/* Personnel Detail Modal */}
+      {selectedAsset && (
+        <PersonnelModal
+          asset={selectedAsset}
+          onClose={() => setSelectedAsset(null)}
+          onPurge={requestPurgeAsset}
+          onSave={handleSaveAsset}
+        />
+      )}
+
+      {/* Anomaly Detail Modal */}
       {selectedAnomaly && (
         <CatalogModal
           anomaly={selectedAnomaly}
           onClose={() => setSelectedAnomaly(null)}
-          onPurge={handlePurgeAnomaly}
+          onPurge={requestPurgeAnomaly}
+          onSave={handleSaveAnomaly}
+        />
+      )}
+
+      {/* GCI-Styled Confirm Dialog */}
+      {pendingPurge && (
+        <ConfirmDialog
+          title="Confirm Asset Purge"
+          message={
+            <>
+              You are about to permanently purge record{' '}
+              <span className="text-gci-accent font-bold">{pendingPurge.id}</span>{' '}
+              from the GCI database. This action is irreversible.
+            </>
+          }
+          confirmLabel="PURGE"
+          cancelLabel="ABORT"
+          variant="danger"
+          onConfirm={confirmPurge}
+          onCancel={() => setPendingPurge(null)}
         />
       )}
     </div>

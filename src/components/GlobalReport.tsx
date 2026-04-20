@@ -6,16 +6,6 @@ interface GlobalReportProps {
   onSelectAnomaly: (anomaly: GCIAnomaly) => void;
 }
 
-const statusOrder: Record<ContainmentStatus, number> = {
-  'UNCONTAINED': 0,
-  'MONITORED': 1,
-  'CONTAINED': 2,
-  'PROTECTED': 3,
-  'SEALED': 4,
-  'NEUTRALIZED': 5,
-  'DECEASED': 6,
-};
-
 const statusColors: Record<ContainmentStatus, string> = {
   'CONTAINED': 'text-gci-status-contained',
   'UNCONTAINED': 'text-gci-status-uncontained',
