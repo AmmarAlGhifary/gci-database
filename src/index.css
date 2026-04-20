@@ -23,6 +23,7 @@
   --color-gci-status-monitored: #e3b341;
   --color-gci-status-protected: #58a6ff;
   --color-gci-status-sealed: #d2a8ff;
+  --color-gci-status-deceased: #484f58;
 
   --font-mono: Courier, 'Fira Code', 'Roboto Mono', monospace;
 }

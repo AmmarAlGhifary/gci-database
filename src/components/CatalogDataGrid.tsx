@@ -6,6 +6,11 @@ interface CatalogDataGridProps {
   onClickCard: (anomaly: GCIAnomaly) => void;
 }
 
+function getAcNumber(id: string): number {
+  const match = id.match(/\d+/);
+  return match ? parseInt(match[0], 10) : 0;
+}
+
 export default function CatalogDataGrid({ anomalies, onClickCard }: CatalogDataGridProps) {
   if (anomalies.length === 0) {
     return (
@@ -15,9 +20,11 @@ export default function CatalogDataGrid({ anomalies, onClickCard }: CatalogDataG
     );
   }
 
+  const sorted = [...anomalies].sort((a, b) => getAcNumber(a.id) - getAcNumber(b.id));
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {anomalies.map(anomaly => (
+      {sorted.map(anomaly => (
         <CatalogDataCard key={anomaly.id} anomaly={anomaly} onClick={onClickCard} />
       ))}
     </div>

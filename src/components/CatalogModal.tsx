@@ -49,7 +49,7 @@ export default function CatalogModal({ anomaly, onClose, onPurge }: CatalogModal
               <p className="text-gci-textMain text-sm leading-relaxed">{anomaly.summary}</p>
             </div>
             
-            {(anomaly.threatLevel || anomaly.fractureScale || anomaly.velvetScale || anomaly.cosmicScale || anomaly.tellerGearsScale) && (
+            {(anomaly.threatLevel || anomaly.fractureScale || anomaly.velvetScale || anomaly.cosmicScale || anomaly.tellerGearsScale || anomaly.pScale || anomaly.solomonScale) && (
               <div>
                 <h4 className="text-gci-textMuted text-xs uppercase tracking-widest mb-2 border-b border-gci-border pb-1">Recorded Scales</h4>
                 <div className="text-sm space-y-1">
@@ -58,6 +58,8 @@ export default function CatalogModal({ anomaly, onClose, onPurge }: CatalogModal
                   {anomaly.velvetScale && <p><span className="text-gci-textMuted w-32 inline-block">VELVET:</span> <span className="text-gci-textMain uppercase">{anomaly.velvetScale}</span></p>}
                   {anomaly.cosmicScale && <p><span className="text-gci-textMuted w-32 inline-block">COSMIC:</span> <span className="text-gci-textMain uppercase">{anomaly.cosmicScale}</span></p>}
                   {anomaly.tellerGearsScale && <p><span className="text-gci-textMuted w-32 inline-block">TELLER-GEARS:</span> <span className="text-gci-textMain uppercase">{anomaly.tellerGearsScale}</span></p>}
+                  {anomaly.pScale && <p><span className="text-gci-textMuted w-32 inline-block">P-SCALE:</span> <span className="text-gci-textMain uppercase">{anomaly.pScale}</span></p>}
+                  {anomaly.solomonScale && <p><span className="text-gci-textMuted w-32 inline-block">SOLOMON:</span> <span className="text-gci-textMain uppercase">{anomaly.solomonScale}</span></p>}
                 </div>
               </div>
             )}

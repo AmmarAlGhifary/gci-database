@@ -23,7 +23,7 @@ export interface GCIAsset {
   timestamp: number;
 }
 
-export type ContainmentStatus = 'CONTAINED' | 'UNCONTAINED' | 'NEUTRALIZED' | 'MONITORED' | 'PROTECTED' | 'SEALED';
+export type ContainmentStatus = 'CONTAINED' | 'UNCONTAINED' | 'NEUTRALIZED' | 'MONITORED' | 'PROTECTED' | 'SEALED' | 'DECEASED';
 export type AnomalyCategory = 'Object' | 'Entity' | 'Event' | 'Environment' | 'Awakened' | 'P-User' | 'Metahuman' | 'Artifact' | 'Location';
 
 export interface GCIAnomaly {
@@ -38,6 +38,8 @@ export interface GCIAnomaly {
   velvetScale?: string;
   cosmicScale?: string;
   tellerGearsScale?: string;
+  pScale?: string;
+  solomonScale?: string;
 
   summary: string;
   description: string;

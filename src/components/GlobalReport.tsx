@@ -3,6 +3,7 @@ import { GCIAnomaly, ContainmentStatus } from '../types';
 
 interface GlobalReportProps {
   anomalies: GCIAnomaly[];
+  onSelectAnomaly: (anomaly: GCIAnomaly) => void;
 }
 
 const statusOrder: Record<ContainmentStatus, number> = {
@@ -12,6 +13,7 @@ const statusOrder: Record<ContainmentStatus, number> = {
   'PROTECTED': 3,
   'SEALED': 4,
   'NEUTRALIZED': 5,
+  'DECEASED': 6,
 };
 
 const statusColors: Record<ContainmentStatus, string> = {
@@ -21,6 +23,7 @@ const statusColors: Record<ContainmentStatus, string> = {
   'MONITORED': 'text-gci-status-monitored',
   'PROTECTED': 'text-gci-status-protected',
   'SEALED': 'text-gci-status-sealed',
+  'DECEASED': 'text-gci-status-deceased',
 };
 
 function buildScalesString(a: GCIAnomaly): string {
@@ -29,11 +32,13 @@ function buildScalesString(a: GCIAnomaly): string {
   if (a.velvetScale) parts.push(`VLV: ${a.velvetScale}`);
   if (a.cosmicScale) parts.push(`CSM: ${a.cosmicScale}`);
   if (a.tellerGearsScale) parts.push(`T-G: ${a.tellerGearsScale}`);
+  if (a.pScale) parts.push(`P: ${a.pScale}`);
+  if (a.solomonScale) parts.push(`SOL: ${a.solomonScale}`);
   if (a.threatLevel && parts.length === 0) parts.push(`THR: ${a.threatLevel}`);
   return parts.length > 0 ? parts.join(' | ') : '—';
 }
 
-export default function GlobalReport({ anomalies }: GlobalReportProps) {
+export default function GlobalReport({ anomalies, onSelectAnomaly }: GlobalReportProps) {
   const totalCount = anomalies.length;
   const activeBreaches = useMemo(() => anomalies.filter(a => a.status === 'UNCONTAINED').length, [anomalies]);
   const neutralized = useMemo(() => anomalies.filter(a => a.status === 'NEUTRALIZED').length, [anomalies]);
@@ -45,10 +50,13 @@ export default function GlobalReport({ anomalies }: GlobalReportProps) {
     return max;
   }, [anomalies]);
 
-  const sortedAnomalies = useMemo(() =>
-    [...anomalies].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]),
-    [anomalies]
-  );
+  const sortedAnomalies = useMemo(() => {
+    const getNum = (id: string) => {
+      const m = id.match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    };
+    return [...anomalies].sort((a, b) => getNum(a.id) - getNum(b.id));
+  }, [anomalies]);
 
   const veilNominal = activeBreaches === 0;
 
@@ -123,7 +131,7 @@ export default function GlobalReport({ anomalies }: GlobalReportProps) {
               </thead>
               <tbody>
                 {sortedAnomalies.map(a => (
-                  <tr key={a.id} className="border-b border-gci-border hover:bg-[#1a1f29] transition-colors">
+                  <tr key={a.id} onClick={() => onSelectAnomaly(a)} className="border-b border-gci-border hover:bg-[#1a1f29] transition-colors cursor-pointer">
                     <td className="py-2.5 px-3 text-gci-accent font-bold uppercase">{a.id}</td>
                     <td className="py-2.5 px-3 text-gci-textMain uppercase">{a.name}</td>
                     <td className="py-2.5 px-3 text-gci-textMuted uppercase">{a.category}</td>

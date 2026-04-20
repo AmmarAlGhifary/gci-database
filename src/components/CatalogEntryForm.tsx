@@ -112,6 +112,7 @@ export default function CatalogEntryForm({ onAdd }: CatalogEntryFormProps) {
               <option value="MONITORED">MONITORED</option>
               <option value="PROTECTED">PROTECTED</option>
               <option value="SEALED">SEALED</option>
+              <option value="DECEASED">DECEASED</option>
             </select>
           </div>
           <div>

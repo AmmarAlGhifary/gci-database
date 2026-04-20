@@ -31,6 +31,7 @@ export default function CatalogFilters({ search, setSearch, status, setStatus, c
         <option value="MONITORED">MONITORED</option>
         <option value="PROTECTED">PROTECTED</option>
         <option value="SEALED">SEALED</option>
+        <option value="DECEASED">DECEASED</option>
       </select>
       <select 
         value={category} 

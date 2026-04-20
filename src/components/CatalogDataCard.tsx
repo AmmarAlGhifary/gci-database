@@ -12,6 +12,7 @@ const statusColors: Record<string, string> = {
   'MONITORED': 'text-gci-status-monitored border-gci-status-monitored',
   'PROTECTED': 'text-gci-status-protected border-gci-status-protected',
   'SEALED': 'text-gci-status-sealed border-gci-status-sealed',
+  'DECEASED': 'text-gci-status-deceased border-gci-status-deceased',
 };
 
 const levelColors: Record<string, string> = {
